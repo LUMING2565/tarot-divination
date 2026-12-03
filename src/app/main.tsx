@@ -36,7 +36,7 @@ function App() {
   const [settings, setModelSettings] = useState<Settings>(getSettings);
   const [entries, setEntries] = useState<Entry[]>(getHistory);
   const [favorites, setFavoriteIds] = useState<string[]>(getFavorites);
-  const [active, setActive] = useState<Entry | undefined>(getActive);
+  const [active, setActive] = useState<Entry | undefined>(() => getActive() ?? (location.pathname.replace(/\/$/, '') === '/result' ? getSample() : undefined));
   const [card, setCard] = useState<Pick>();
   const [pending, setPending] = useState(false);
   const [partial, setPartial] = useState('');
@@ -131,7 +131,10 @@ function App() {
   }
 
   function save(entry: Entry) {
-    try { setEntries(putHistory(entry)); }
+    try {
+      setEntries(putHistory(entry));
+      if (active?.id === entry.id) keepActive(entry);
+    }
     catch (error) { setNotice(errorMessage(error)); }
   }
 

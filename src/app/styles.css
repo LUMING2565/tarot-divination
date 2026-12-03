@@ -142,11 +142,6 @@ textarea { min-height: 102px; resize: vertical; }
 .position-list li { margin-block: 4px; }
 .tabs-toolbar { display: grid; gap: 12px; grid-template-columns: minmax(200px,1fr) auto auto; align-items: center; margin-bottom: 18px; }
 .filters select { width: auto; }
-.deck-tray { scrollbar-color: #ba9bad #f3ebe7; overflow-x: auto; padding: 9px 4px 13px; display: flex; gap: 8px; }
-.deck-card { position: relative; border: 1px solid #65445e; background: linear-gradient(155deg, #72516c, var(--card-plum)); color: var(--gold); flex: 0 0 58px; height: 86px; border-radius: 8px; cursor: pointer; display: grid; place-items: center; transition: transform .15s, background .15s; }
-.deck-card::before { content: ''; position: absolute; inset: 5px; border: 1px solid #ddba8099; border-radius: 5px; }
-.deck-card:hover:not(:disabled) { transform: translateY(-4px); background: #76506f; }
-.deck-card:disabled { opacity: .32; transform: none; }
 .cards-line { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 104px),1fr)); gap: 10px; align-items: start; }
 .draw-slot { text-align: center; display: grid; gap: 6px; justify-items: center; align-content: start; }
 .draw-slot strong { font-size: .9rem; }
@@ -183,18 +178,6 @@ dialog::backdrop { background: #3f2a3965; }
 .attributes dt { font-weight: 700; color: var(--accent); }
 .attributes dd { margin: 2px 0 0; }
 
-.result-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(280px,.54fr); gap: 17px; align-items: start; }
-.result-layout section { min-width: 0; }
-.reading-section { padding: 0; overflow: hidden; }
-.reading-section > summary { cursor: pointer; padding: 15px 17px; font: 650 1.14rem/1.4 var(--serif); }
-.reading-section > summary:hover { background: #fcf5f9; }
-.reading-section .section-body { padding: 0 17px 17px; }
-.insight-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
-.insight { background: #f7f0f3; border-radius: 9px; padding: 10px 12px; overflow-wrap: anywhere; }
-.insight-title { display: block; font-size: .9rem; color: var(--accent); margin-bottom: 4px; }
-.card-reading { border-top: 1px solid var(--border); padding-block: 8px; }
-.card-reading summary { cursor: pointer; font-weight: 650; }
-.card-reading .attributes { padding-block: 8px; }
 .meta { color: var(--muted); font-size: .875rem; overflow-wrap: anywhere; }
 .chat-window { display: flex; flex-direction: column; gap: 8px; max-height: 390px; overflow-y: auto; overscroll-behavior: contain; }
 .chat-message { align-self: start; max-width: 95%; white-space: pre-wrap; overflow-wrap: anywhere; padding: 9px 12px; background: #f2e8ee; border-radius: 10px 10px 10px 2px; }
@@ -217,7 +200,6 @@ dialog::backdrop { background: #3f2a3965; }
   .hero { padding: 32px 18px; min-height: 432px; }
   .hero-art { height: 332px; }
   .library-grid { grid-template-columns: repeat(5,minmax(0,1fr)); }
-  .result-layout { grid-template-columns: minmax(0,1fr) minmax(255px,.55fr); }
 }
 @media(max-width: 760px) {
   .shell { width: calc(100% - 28px); }
@@ -231,7 +213,7 @@ dialog::backdrop { background: #3f2a3965; }
   .orbit { width: min(78%,242px); }
   .orbit.inner { width: min(70%,216px); }
   .hero-actions { margin-top: 17px; }
-  .home-grid, .split-layout, .settings-grid, .result-layout { grid-template-columns: 1fr; }
+  .home-grid, .split-layout, .settings-grid { grid-template-columns: 1fr; }
   .home-section { margin-top: 27px; }
   .home-grid { gap: 17px; }
   .footer-inner { align-items: start; justify-content: center; flex-direction: column; gap: 2px; padding-block: 15px; }
@@ -241,7 +223,6 @@ dialog::backdrop { background: #3f2a3965; }
   .tabs-toolbar { grid-template-columns: minmax(0,1fr) auto; }
   .tabs-toolbar input[type=search] { grid-column: 1 / -1; }
   .panel { padding: 16px; }
-  .reading-section { padding: 0; }
 }
 @media(max-width: 470px) {
   .section-head { align-items: start; }
@@ -250,7 +231,7 @@ dialog::backdrop { background: #3f2a3965; }
   .library-picture { padding: 8px 12px; }
   .library-name { padding-inline: 7px; }
   .spread-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
-  .form-columns, .insight-grid { grid-template-columns: 1fr; }
+  .form-columns { grid-template-columns: 1fr; }
   .card-details { grid-template-columns: minmax(0,1fr); gap: 10px; }
   .card-details > img { width: 92px; margin-inline: auto; }
   .card-details .stack { padding-right: 0; }
@@ -263,6 +244,5 @@ dialog::backdrop { background: #3f2a3965; }
 }
 @keyframes reveal { from { opacity: .5; transform: translateY(4px) scale(.97); } to { opacity: 1; transform: none; } }
 @media(prefers-reduced-motion: no-preference) {
-  .deck-tray .deck-card, .draw-slot .card-face { animation: reveal .24s ease-out both; }
 }
 .page-heading h1 { overflow-wrap: anywhere; }
